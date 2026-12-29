@@ -5,6 +5,9 @@ import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { csrfProtection, securityHeaders } from './middleware/security.js';
 import { createAuthRoutes } from './routes/auth.js';
+import { createAccountRoutes } from './routes/accounts.js';
+import { createTransactionRoutes } from './routes/transactions.js';
+import { createBudgetRoutes } from './routes/budgets.js';
 
 export function createApp(db: DatabaseSync) {
   const app = new Hono();
@@ -17,6 +20,9 @@ export function createApp(db: DatabaseSync) {
   });
 
   app.route('/api/auth', createAuthRoutes(db));
+  app.route('/api/accounts', createAccountRoutes(db));
+  app.route('/api/transactions', createTransactionRoutes(db));
+  app.route('/api', createBudgetRoutes(db));
 
   // Serve built client assets when running in production.
   const clientDir = path.resolve(process.cwd(), 'dist/client');
