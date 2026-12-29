@@ -1,0 +1,85 @@
+import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import { api } from './lib/api';
+import { AppShell, type NavKey } from './components/AppShell';
+import { AuthView, type UserSession } from './components/AuthView';
+import { LoadingState } from './components/Primitives';
+
+export function App() {
+  const [user, setUser] = useState<UserSession | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [activeNav, setActiveNav] = useState<NavKey>('overview');
+  const [quickAddTick, setQuickAddTick] = useState(0);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const attr = document.documentElement.getAttribute('data-theme');
+    return attr === 'dark' ? 'dark' : 'light';
+  });
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('kaslaras-theme', next);
+      return next;
+    });
+  }, []);
+
+  const fetchMe = useCallback(async () => {
+    try {
+      const res = await api<{ user: UserSession }>('/api/auth/me');
+      setUser(res.user);
+    } catch {
+      setUser(null);
+    } finally {
+      setAuthChecked(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchMe();
+  }, [fetchMe]);
+
+  const handleLogout = async () => {
+    await api('/api/auth/logout', { method: 'POST', body: JSON.stringify({}) }).catch(() => {});
+    setUser(null);
+    setActiveNav('overview');
+  };
+
+  const handleQuickAdd = () => {
+    setActiveNav('ledger');
+    setQuickAddTick((t) => t + 1);
+  };
+
+  if (!authChecked) {
+    return (
+      <div className="min-h-dvh flex items-center justify-center p-6 bg-[var(--bg-canvas)]">
+        <LoadingState label="Memeriksa sesi Anda..." />
+      </div>
+    );
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      {!user ? (
+        <AuthView onAuthenticated={setUser} theme={theme} onToggleTheme={toggleTheme} />
+      ) : (
+        <AppShell
+          user={user}
+          activeNav={activeNav}
+          onNavigate={setActiveNav}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onQuickAdd={handleQuickAdd}
+          onLogout={handleLogout}
+        >
+          <div className="ledger-rule-top pt-4">
+            <h1 className="font-display text-2xl font-semibold">Halaman {activeNav}</h1>
+            <p className="text-sm text-[var(--text-muted)] mt-1">
+              Kerangka navigasi aktif (trigger quickAdd: {quickAddTick}).
+            </p>
+          </div>
+        </AppShell>
+      )}
+    </MotionConfig>
+  );
+}
