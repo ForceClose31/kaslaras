@@ -7,6 +7,12 @@ import { LoadingState } from './components/Primitives';
 import { OverviewPage } from './pages/OverviewPage';
 import { LedgerPage } from './pages/LedgerPage';
 import { BudgetsPage } from './pages/BudgetsPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
+import { GoalsPage } from './pages/GoalsPage';
+import { DebtsPage } from './pages/DebtsPage';
+import { NotesPage } from './pages/NotesPage';
+import { AdvisorPage } from './pages/AdvisorPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
   const [user, setUser] = useState<UserSession | null>(null);
@@ -78,10 +84,18 @@ export function App() {
           {activeNav === 'overview' && <OverviewPage onNavigate={setActiveNav} />}
           {activeNav === 'ledger' && <LedgerPage quickAddSignal={quickAddTick} />}
           {activeNav === 'budgets' && <BudgetsPage />}
-          {activeNav !== 'overview' && activeNav !== 'ledger' && activeNav !== 'budgets' && (
-            <div className="ledger-rule-top pt-4">
-              <h1 className="font-display text-2xl font-semibold">Halaman {activeNav}</h1>
-            </div>
+          {activeNav === 'analytics' && <AnalyticsPage />}
+          {activeNav === 'goals' && <GoalsPage />}
+          {activeNav === 'debts' && <DebtsPage />}
+          {activeNav === 'notes' && <NotesPage />}
+          {activeNav === 'advisor' && <AdvisorPage onNavigate={setActiveNav} />}
+          {activeNav === 'settings' && (
+            <SettingsPage
+              user={user}
+              onUserUpdated={setUser}
+              theme={theme}
+              onToggleTheme={toggleTheme}
+            />
           )}
         </AppShell>
       )}
