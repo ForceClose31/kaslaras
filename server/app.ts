@@ -8,6 +8,12 @@ import { createAuthRoutes } from './routes/auth.js';
 import { createAccountRoutes } from './routes/accounts.js';
 import { createTransactionRoutes } from './routes/transactions.js';
 import { createBudgetRoutes } from './routes/budgets.js';
+import { createAnalyticsRoutes } from './routes/analytics.js';
+import { createGoalRoutes } from './routes/goals.js';
+import { createDebtRoutes } from './routes/debts.js';
+import { createNoteRoutes } from './routes/notes.js';
+import { createAiRoutes } from './routes/ai.js';
+import { createSandboxRoutes } from './routes/sandbox.js';
 
 export function createApp(db: DatabaseSync) {
   const app = new Hono();
@@ -23,6 +29,12 @@ export function createApp(db: DatabaseSync) {
   app.route('/api/accounts', createAccountRoutes(db));
   app.route('/api/transactions', createTransactionRoutes(db));
   app.route('/api', createBudgetRoutes(db));
+  app.route('/api', createAnalyticsRoutes(db));
+  app.route('/api/goals', createGoalRoutes(db));
+  app.route('/api/debts', createDebtRoutes(db));
+  app.route('/api/notes', createNoteRoutes(db));
+  app.route('/api/ai', createAiRoutes(db));
+  app.route('/api', createSandboxRoutes(db));
 
   // Serve built client assets when running in production.
   const clientDir = path.resolve(process.cwd(), 'dist/client');
