@@ -62,18 +62,15 @@ export function LedgerPage({ quickAddSignal }: { quickAddSignal: number }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Quick parse bar
   const [quickText, setQuickText] = useState('');
   const [parsedPreview, setParsedPreview] = useState<QuickParsed | null>(null);
   const [quickSaving, setQuickSaving] = useState(false);
 
-  // Filters
   const [searchQ, setSearchQ] = useState('');
   const [filterType, setFilterType] = useState('');
   const [filterAccount, setFilterAccount] = useState('');
   const [sortOrder, setSortOrder] = useState('date_desc');
 
-  // Form modal
   const [modalOpen, setModalOpen] = useState(false);
   const [txType, setTxType] = useState<'income' | 'expense' | 'transfer'>('expense');
   const [accountId, setAccountId] = useState('');
@@ -121,7 +118,6 @@ export function LedgerPage({ quickAddSignal }: { quickAddSignal: number }) {
     }
   }, [quickAddSignal]);
 
-  // Live preview quick parse
   useEffect(() => {
     const trimmed = quickText.trim();
     if (!trimmed) {

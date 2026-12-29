@@ -35,12 +35,10 @@ export function SettingsPage({
   const [monthlyIncome, setMonthlyIncome] = useState(String(user.monthlyIncome));
   const [profileMsg, setProfileMsg] = useState('');
 
-  // Password
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [pwMsg, setPwMsg] = useState('');
 
-  // AI settings
   const [baseUrl, setBaseUrl] = useState('');
   const [model, setModel] = useState('');
   const [apiKey, setApiKey] = useState('');
@@ -48,7 +46,6 @@ export function SettingsPage({
   const [shareSnapshot, setShareSnapshot] = useState(true);
   const [aiMsg, setAiMsg] = useState('');
 
-  // Sessions
   const [sessions, setSessions] = useState<SessionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

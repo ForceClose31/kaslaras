@@ -34,7 +34,6 @@ export function GoalsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Create modal
   const [createOpen, setCreateOpen] = useState(false);
   const [name, setName] = useState('');
   const [targetAmount, setTargetAmount] = useState('');
@@ -43,7 +42,6 @@ export function GoalsPage() {
   const [annualYield, setAnnualYield] = useState('4.5');
   const [priority, setPriority] = useState('1');
 
-  // Deposit modal
   const [depositGoal, setDepositGoal] = useState<GoalItem | null>(null);
   const [depositAmount, setDepositAmount] = useState('');
   const [depositAccountId, setDepositAccountId] = useState('');

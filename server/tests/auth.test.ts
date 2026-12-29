@@ -14,7 +14,6 @@ test('auth lifecycle: register, me, csrf guard, wrong password, password rotatio
   const db = createDatabase(':memory:');
   const app = createApp(db);
 
-  // 1. Register user
   const regRes = await app.request('/api/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -31,7 +30,6 @@ test('auth lifecycle: register, me, csrf guard, wrong password, password rotatio
   assert.equal(regJson.user.monthlyIncome, 15000000);
   const cookie = extractCookie(regRes.headers.get('set-cookie'));
 
-  // 2. Fetch /me with session cookie
   const meRes = await app.request('/api/auth/me', {
     headers: { Cookie: cookie }
   });
@@ -39,14 +37,12 @@ test('auth lifecycle: register, me, csrf guard, wrong password, password rotatio
   const meJson = (await meRes.json()) as { user: { name: string } };
   assert.equal(meJson.user.name, 'Raka Pratama');
 
-  // 3. CSRF guard rejects mutating request without JSON content-type or X-Requested-With
   const csrfRes = await app.request('/api/auth/logout', {
     method: 'POST',
     headers: { Cookie: cookie }
   });
   assert.equal(csrfRes.status, 403);
 
-  // 4. Wrong password rejected
   const badLogin = await app.request('/api/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -54,7 +50,6 @@ test('auth lifecycle: register, me, csrf guard, wrong password, password rotatio
   });
   assert.equal(badLogin.status, 401);
 
-  // 5. Second login creates second session, then password change revokes other sessions
   const login2 = await app.request('/api/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

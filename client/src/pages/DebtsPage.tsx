@@ -57,7 +57,6 @@ export function DebtsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Create debt modal
   const [createOpen, setCreateOpen] = useState(false);
   const [direction, setDirection] = useState<'payable' | 'receivable'>('payable');
   const [name, setName] = useState('');
@@ -67,7 +66,6 @@ export function DebtsPage() {
   const [minPay, setMinPay] = useState('');
   const [dueDay, setDueDay] = useState('15');
 
-  // Pay modal
   const [payDebt, setPayDebt] = useState<DebtRow | null>(null);
   const [payAmount, setPayAmount] = useState('');
   const [payAccountId, setPayAccountId] = useState('');

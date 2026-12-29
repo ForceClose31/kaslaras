@@ -1,0 +1,16 @@
+services:
+  kaslaras:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /app/.data/kaslaras.db
+      APP_SECRET: ${APP_SECRET:-change-this-secret-in-production}
+    volumes:
+      - kaslaras_data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  kaslaras_data:

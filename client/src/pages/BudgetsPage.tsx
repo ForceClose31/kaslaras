@@ -64,13 +64,11 @@ export function BudgetsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Budget Modal
   const [budgetModal, setBudgetModal] = useState(false);
   const [bCat, setBCat] = useState('Makanan & Minuman');
   const [bBucket, setBBucket] = useState<'needs' | 'wants' | 'savings' | 'debt'>('needs');
   const [bLimit, setBLimit] = useState('');
 
-  // Bill Modal
   const [billModal, setBillModal] = useState(false);
   const [billName, setBillName] = useState('');
   const [billCat, setBillCat] = useState('Hunian & Utilitas');
