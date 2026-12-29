@@ -4,6 +4,9 @@ import { api } from './lib/api';
 import { AppShell, type NavKey } from './components/AppShell';
 import { AuthView, type UserSession } from './components/AuthView';
 import { LoadingState } from './components/Primitives';
+import { OverviewPage } from './pages/OverviewPage';
+import { LedgerPage } from './pages/LedgerPage';
+import { BudgetsPage } from './pages/BudgetsPage';
 
 export function App() {
   const [user, setUser] = useState<UserSession | null>(null);
@@ -72,12 +75,14 @@ export function App() {
           onQuickAdd={handleQuickAdd}
           onLogout={handleLogout}
         >
-          <div className="ledger-rule-top pt-4">
-            <h1 className="font-display text-2xl font-semibold">Halaman {activeNav}</h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
-              Kerangka navigasi aktif (trigger quickAdd: {quickAddTick}).
-            </p>
-          </div>
+          {activeNav === 'overview' && <OverviewPage onNavigate={setActiveNav} />}
+          {activeNav === 'ledger' && <LedgerPage quickAddSignal={quickAddTick} />}
+          {activeNav === 'budgets' && <BudgetsPage />}
+          {activeNav !== 'overview' && activeNav !== 'ledger' && activeNav !== 'budgets' && (
+            <div className="ledger-rule-top pt-4">
+              <h1 className="font-display text-2xl font-semibold">Halaman {activeNav}</h1>
+            </div>
+          )}
         </AppShell>
       )}
     </MotionConfig>
